@@ -1,3 +1,5 @@
 - [x] Improve mobile floating contact-button spacing, safe-area clearance, and avoid overlap with the homepage hero CTA.
 - [x] Tighten homepage hero vertical gaps on narrow mobile screens while preserving tap targets.
 - [x] Verify narrow-screen overflow, contact links, desktop appearance, and production build.
+- [x] Add the supplied 2027 customer-growth article to the blog listing and article data.
+- [ ] Verify the article, unique featured image, metadata, layout, and production build.

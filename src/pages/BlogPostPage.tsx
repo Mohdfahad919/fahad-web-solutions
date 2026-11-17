@@ -24,6 +24,7 @@ const blogContent: Record<string, {
   readTime: string;
   category: string;
   image: string;
+  imageAlt?: string;
   content: string;
   faqs: BlogFAQ[];
 }> = {
@@ -2093,7 +2094,7 @@ export default function BlogPostPage() {
               <AnimatedSection>
                 <img
                   src={post.image}
-                  alt={`${post.title} - Fahad WebService blog article illustration`}
+    alt={post.imageAlt ?? `${post.title} - Fahad WebService blog article illustration`}
                   className="w-full rounded-xl mb-8 shadow-lg"
                   loading="eager"
                 />

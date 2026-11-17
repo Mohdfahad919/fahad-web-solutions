@@ -9,6 +9,16 @@ import { Clock, ArrowRight, Sparkles, User } from "lucide-react";
 
 const blogPosts = [
   {
+    slug: "how-to-get-more-customers-through-business-website",
+    title: "How to Get More Customers Through Your Business Website in 2027",
+    excerpt: "Practical ways to turn your business website into a clearer, more trustworthy path for potential customers to find and contact you.",
+    date: "November 17, 2026",
+    readTime: "6 min read",
+    category: "Marketing",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=72&fm=webp&auto=format",
+    imageAlt: "Business website analytics displayed on a laptop",
+  },
+  {
     slug: "website-development-cost-lucknow-2026",
     title: "Website Development Cost in Lucknow (2026): Complete Pricing Guide for Businesses",
     excerpt: "Honest 2026 price ranges for websites in Lucknow — what each band includes, what pushes a quote up, yearly running costs and the questions to ask before paying.",
@@ -210,7 +220,7 @@ export default function BlogPage() {
                       <div className="relative h-48 overflow-hidden">
                         <img
                           src={post.image}
-                          alt={post.title}
+                          alt={"imageAlt" in post ? post.imageAlt : post.title}
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                           loading="lazy" decoding="async"
                         />
