@@ -17,6 +17,7 @@ export interface BlogPost {
   category: string;
   image: string;
   imageAlt?: string;
+  schemaType?: "BlogPosting";
   content: string;
   faqs: BlogFAQ[];
 }
@@ -32,6 +33,7 @@ export const additionalBlogPosts: Record<string, BlogPost> = {
     category: "Marketing",
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80&fm=webp&auto=format",
     imageAlt: "Business website analytics displayed on a laptop",
+    schemaType: "BlogPosting",
     content: `
 In today's digital world, customers often search online before choosing a business. Whether someone needs a service, wants to buy a product, or is looking for a local business, their first step is usually a Google search.
 

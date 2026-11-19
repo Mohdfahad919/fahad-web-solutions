@@ -25,6 +25,7 @@ const blogContent: Record<string, {
   category: string;
   image: string;
   imageAlt?: string;
+  schemaType?: "BlogPosting";
   content: string;
   faqs: BlogFAQ[];
 }> = {
@@ -2024,7 +2025,7 @@ export default function BlogPostPage() {
 
   const articleJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": post.schemaType ?? "Article",
     headline: post.title,
     description: post.description,
     image: post.image,
