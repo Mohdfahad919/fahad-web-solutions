@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { isIP } from "node:net";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -125,9 +126,16 @@ const handler = async (req: Request): Promise<Response> => {
 
   try {
     // Rate limiting by IP
-    const clientIP = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || 
-                     req.headers.get("cf-connecting-ip") || 
-                     "unknown";
+    // Cloudflare overwrites this with the visitor's address. Do not trust
+    // x-forwarded-for, which callers can supply themselves.
+    const clientIP = req.headers.get("cf-connecting-ip")?.trim();
+    if (!clientIP || isIP(clientIP) === 0) {
+      console.error("Trusted client address unavailable");
+      return new Response(
+        JSON.stringify({ error: "Unable to process your request right now. Please try again later." }),
+        { status: 503, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
     
     if (!(await checkRateLimit(clientIP))) {
       console.warn(`Rate limit exceeded for IP: ${clientIP}`);
@@ -199,7 +207,7 @@ const handler = async (req: Request): Promise<Response> => {
     const safeEmail = escapeHtml(email);
     const safeRequirement = escapeHtml(requirement);
 
-    console.log("Form data validated successfully for:", safeEmail);
+    console.log("Contact form data validated successfully");
 
     // Send email using Resend API
     const emailResponse = await fetch("https://api.resend.com/emails", {
