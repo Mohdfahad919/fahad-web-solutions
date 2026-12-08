@@ -21,6 +21,7 @@ export type Database = {
           updated_at: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           ip_address: string
           request_count?: number
