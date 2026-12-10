@@ -50,7 +50,7 @@ export function Header() {
               <span className="text-white font-bold text-lg tracking-tight">F</span>
             </div>
             <span className="font-sans font-semibold text-sm sm:text-base text-white tracking-tight">
-              Fahad <span className="text-accent">WebService</span>
+              Fahad <span className="text-accent-on-dark">WebService</span>
             </span>
           </Link>
 

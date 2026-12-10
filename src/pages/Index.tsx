@@ -331,7 +331,7 @@ const Index = () => {
               <p className="text-center text-xs text-muted-foreground mb-8 uppercase tracking-[0.15em] font-medium">Trusted by leading businesses</p>
               <div className="flex flex-wrap justify-center items-center gap-8 sm:gap-12">
                 {clientLogos.map((logo) => (
-                  <div key={logo} className="text-muted-foreground/40 font-semibold text-base hover:text-foreground/60 transition-colors">
+                  <div key={logo} className="text-muted-foreground font-semibold text-base hover:text-foreground transition-colors">
                     {logo}
                   </div>
                 ))}

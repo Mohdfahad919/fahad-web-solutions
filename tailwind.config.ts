@@ -36,6 +36,7 @@ export default {
         muted: {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
+          "on-dark": "hsl(var(--muted-on-dark))",
         },
         accent: {
           DEFAULT: "hsl(var(--accent))",
@@ -43,6 +44,7 @@ export default {
           hover: "hsl(var(--accent-hover))",
           glow: "hsl(var(--accent-glow))",
           secondary: "hsl(var(--accent-secondary))",
+          "on-dark": "hsl(var(--accent-on-dark))",
         },
         popover: {
           DEFAULT: "hsl(var(--popover))",
