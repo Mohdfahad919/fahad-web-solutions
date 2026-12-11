@@ -28,7 +28,7 @@
     --muted-foreground: 215 20% 40%;
 
     /* Accent: Blue */
-    --accent: 221 83% 53%;
+    --accent: 221 83% 51%;
     --accent-foreground: 0 0% 100%;
     --accent-hover: 224 76% 48%;
     --accent-glow: 221 83% 58%;
@@ -41,7 +41,7 @@
 
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 221 83% 53%;
+    --ring: 221 83% 51%;
 
     --radius: 0.5rem;
 

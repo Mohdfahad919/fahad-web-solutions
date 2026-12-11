@@ -143,7 +143,7 @@ export default function ServiceLandingPage() {
                 {data.process.map((p, i) => (
                   <AnimatedSection key={p.step} animation="slide-up" delay={i * 60}>
                     <div className="glass-card p-6 h-full relative">
-                      <span className="absolute top-4 right-4 text-3xl font-bold text-accent/10">{p.step}</span>
+                      <span aria-hidden="true" className="absolute top-4 right-4 text-3xl font-bold text-accent/70">{p.step}</span>
                       <h3 className="font-semibold text-base text-foreground mb-2">{p.title}</h3>
                       <p className="text-muted-foreground text-sm leading-relaxed">{p.description}</p>
                     </div>
